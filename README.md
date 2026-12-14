@@ -12,7 +12,9 @@ Here's [background on this project](https://simonwillison.net/2026/Dec/7/transcr
 
 ## Install
 
-The models need the `main` branch of `transformers` until the next release:
+The models need the `main` branch of `transformers` until the next release.
+
+On macOS and Linux:
 
 ```bash
 uv venv --python=3.12
@@ -20,10 +22,25 @@ uv pip install "transformers[torch,audio] @ git+https://github.com/huggingface/t
   starlette uvicorn python-multipart websockets
 ```
 
+On Windows, in PowerShell, keep the install command on a single line - PowerShell does not use `\` for line continuation:
+
+```powershell
+uv venv --python=3.12
+uv pip install "transformers[torch,audio] @ git+https://github.com/huggingface/transformers" starlette uvicorn python-multipart websockets
+```
+
 ## Run
+
+On macOS and Linux:
 
 ```bash
 .venv/bin/python server.py
+```
+
+On Windows, in PowerShell, the virtual environment puts Python in `Scripts` rather than `bin`:
+
+```powershell
+.\.venv\Scripts\python.exe server.py
 ```
 
 Then open http://127.0.0.1:8777/
